@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can't Hurt Me - David Goggins</title>
+    <style>
+        /* CSS RESET & GENERAL STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        header {
+            /* Sử dụng ảnh images (1).jpeg làm hình nền header */
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('images (1).jpeg') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border-bottom: 4px solid #d4af37;
+        }
+        header h1 {
+            font-size: 3.5rem;
+            color: #d4af37;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        header p {
+            font-size: 1.2rem;
+            font-style: italic;
+            max-width: 600px;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* INTRO SECTION */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        @media (max-width: 768px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .book-cover {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+            border: 2px solid #d4af37;
+            transition: transform 0.3s;
+        }
+        .book-cover:hover {
+            transform: scale(1.03);
+        }
+        .intro-text h2 {
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        .intro-text p {
+            margin-bottom: 15px;
+            color: #cccccc;
+        }
+
+        /* GALLERY SECTION */
+        .gallery-section h2 {
+            text-align: center;
+            color: #d4af37;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-transform: uppercase;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid #333;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-item .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+        .gallery-item .overlay span {
+            color: #d4af37;
+            font-weight: bold;
+            border: 2px solid #d4af37;
+            padding: 8px 16px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* BUTTON POP-UP */
+        .btn-box {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .open-popup-btn {
+            background-color: #d4af37;
+            color: #000;
+            padding: 15px 30px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .open-popup-btn:hover {
+            background-color: #fff;
+        }
+
+        /* POP-UP STYLES */
+        .popup-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 1000;
+        }
+        .popup-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .popup-content {
+            background: #1e1e1e;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            border: 2px solid #d4af37;
+            transform: translateY(-50px);
+            transition: transform 0.4s ease;
+            text-align: center;
+        }
+        .popup-overlay.active .popup-content {
+            transform: translateY(0);
+        }
+        .close-popup-btn {
+            position: absolute;
+            top: 10px; right: 15px;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .close-popup-btn:hover {
+            color: #d4af37;
+        }
+        .popup-content h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        .popup-img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #0a0a0a;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 60px;
+            border-top: 1px solid #222;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / HERO SECTION -->
+    <header>
+        <h1>Can't Hurt Me</h1>
+        <p>"Master Your Mind and Defy the Odds" - Cuốn sách thay đổi tư duy mạnh mẽ nhất của David Goggins</p>
+    </header>
+
+    <div class="container">
+        <!-- INTRO SECTION -->
+        <section class="intro-grid">
+            <div>
+                <!-- Ảnh bìa sách của bạn -->
+                <img src="images.jpeg" alt="Can't Hurt Me Cover" class="book-cover">
+            </div>
+            <div class="intro-text">
+                <h2>Giới Thiệu Sách</h2>
+                <p><strong>"Can't Hurt Me"</strong> là cuốn tự truyện truyền cảm hứng mạnh mẽ của David Goggins - người duy nhất trong lịch sử hoàn thành khóa huấn luyện của cả Hải quân SEAL, Biệt kích Lục quân và Kiểm soát Không quân Chiến thuật.</p>
+                <p>Qua cuốn sách này, Goggins chia sẻ hành trình vượt qua tuổi thơ cay đắng chứa đầy bạo lực, nghèo đói và định kiến để trở thành "Người đàn ông khỏe mạnh nhất hành tinh". Cuốn sách không chỉ là một câu chuyện đời thực mà còn là bộ quy tắc giúp bạn làm chủ tâm trí và khai phá 100% tiềm năng bản thân.</p>
+            </div>
+        </section>
+
+        <!-- BUTTON TO TRIGGER POP-UP -->
+        <div class="btn-box">
+            <button class="open-popup-btn" onclick="openQuotePopup()">Xem Tư Duy Truyền Cảm Hứng</button>
+        </div>
+
+        <!-- GALLERY SECTION -->
+        <section class="gallery-section">
+            <h2>Bộ Sưu Tập Hình Ảnh</h2>
+            <div class="gallery-grid">
+                <!-- Ảnh 1: Bản đồ tư duy -->
+                <div class="gallery-item" onclick="openImgPopup('images 2.jpeg', 'Bản đồ tư duy tóm tắt các bài học cốt lõi trong sách Can\'t Hurt Me.')">
+                    <img src="images 2.jpeg" alt="Mindmap Can't Hurt Me">
+                    <div class="overlay"><span>Xem chi tiết</span></div>
+                </div>
+                <!-- Ảnh 2: David Goggins trên đường chạy -->
+                <div class="gallery-item" onclick="openImgPopup('images (1).jpeg', 'David Goggins bền bỉ trên đường chạy siêu marathon.')">
+                    <img src="images (1).jpeg" alt="David Goggins Running">
+                    <div class="overlay"><span>Xem chi tiết</span></div>
+                </div>
+                <!-- Ảnh 3: Chân dung David Goggins -->
+                <div class="gallery-item" onclick="openImgPopup('images (2).jpeg', 'Chân dung David Goggins - Biểu tượng của ý chí thép.')">
+                    <img src="images (2).jpeg" alt="David Goggins Portrait">
+                    <div class="overlay"><span>Xem chi tiết</span></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- POP-UP MODAL (CỬA SỔ NỔI ĐA NĂNG) -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-content">
+            <button class="close-popup-btn" onclick="closePopup()">&times;</button>
+            <h3 id="popupTitle">Tiêu đề</h3>
+            <img src="" alt="Popup Image" id="popupImage" class="popup-img" style="display: none;">
+            <p id="popupText">Nội dung pop-up...</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Trang web tĩnh về sách "Can't Hurt Me". Được lưu trữ trên GitHub Pages.</p>
+    </footer>
+
+    <!-- JAVASCRIPT CHO HIỆU ỨNG POP-UP -->
+    <script>
+        const overlay = document.getElementById('popupOverlay');
+        const pTitle = document.getElementById('popupTitle');
+        const pImg = document.getElementById('popupImage');
+        const pText = document.getElementById('popupText');
+
+        // Hàm mở Pop-up văn bản thông thường
+        function openQuotePopup() {
+            pTitle.innerText = "Quy Tắc 40% Của David Goggins";
+            pImg.style.display = "none"; 
+            pText.innerHTML = "<em>\"Khi tâm trí nói rằng bạn đã kiệt sức và muốn bỏ cuộc, thực chất bạn mới chỉ sử dụng hết 40% khả năng thực sự của mình.\"</em><br><br>Đừng dừng lại khi mệt mỏi, hãy dừng lại khi bạn đã hoàn thành!";
+            overlay.classList.add('active');
+        }
+
+        // Hàm mở Pop-up phóng to hình ảnh kèm mô tả
+        function openImgPopup(imgSrc, description) {
+            pTitle.innerText = "Chi Tiết Hình Ảnh";
+            pImg.src = imgSrc;
+            pImg.style.display = "block"; 
+            pText.innerText = description;
+            overlay.classList.add('active');
+        }
+
+        // Hàm đóng Pop-up
+        function closePopup() {
+            overlay.classList.remove('active');
+        }
+
+        // Click ra ngoài vùng nội dung để đóng pop-up
+        overlay.addEventListener('click', function(e) {
+            if(e.target === overlay) {
+                closePopup();
+            }
+        });
+    </script>
+</body>
+</html>
